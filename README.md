@@ -1,59 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ProjectTrackAPI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST para gerenciamento de projetos e tarefas.  
+Desenvolvida com **Laravel** e **PHP 8.3+**, utilizando **Docker** para ambiente de desenvolvimento.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Instalação
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🧩 Requisitos
+Antes de começar, garanta que possui instalado:
+- **Docker Desktop** ou **Docker Engine + Docker Compose**
+- **PHP 8.3+**
+- **Composer**
+- **Git**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### ⚙️ Passos para Instalação
 
-## Learning Laravel
+1. **Copie o arquivo de ambiente:**
+   ```bash
+   cp .env.example .env
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+2. **Configure as variáveis de ambiente**  
+   Ajuste o arquivo `.env` conforme o banco de dados e portas desejadas.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. **Suba os containers:**
+   ```bash
+   docker compose up -d
+   ```
 
-## Laravel Sponsors
+4. **Instale as dependências do Laravel:**
+   ```bash
+   docker compose exec app composer install
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+5. **Gere a key da aplicação:**
+   ```bash
+   docker compose exec app php artisan key:generate
+   ```
 
-### Premium Partners
+7. **Execute as migrações:**
+   ```bash
+   docker compose exec app php artisan migrate
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Após esses passos, a API estará disponível em:
+```
+http://localhost:8000
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📂 Estrutura do Projeto
 
-## Code of Conduct
+- `app/Models` → Modelos principais da aplicação  
+- `app/Http/Controllers` → Lógica dos endpoints  
+- `routes/api.php` → Definição das rotas  
+- `database/migrations` → Estrutura do banco de dados  
+- `tests/` → Testes automatizados  
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🔑 Principais Funcionalidades
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- CRUD de **projetos**
+- CRUD de **tarefas**
+- Filtros avançados e paginação
+- Validação com Form Requests
+- Suporte a containers com **Docker**
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🧠 Tecnologias Utilizadas
+
+- **Laravel 12**
+- **PHP 8.3+**
+- **MySQL 8**
+- **Docker / Docker Compose**
+- **Repository Pattern**
+- **PHPUnit**
+
+---
+
+## 🐳 Docker Compose vs Laravel Sail
+
+Este projeto utiliza **Docker Compose nativo** ao invés de **Laravel Sail**.
+
+### Diferenças:
+
+| Aspecto | Docker Compose | Laravel Sail |
+|---------|----------------|--------------|
+| **Controle** | Total controle sobre Dockerfile e serviços | Abstração automática |
+| **Customização** | Alta - configure tudo manualmente | Limitada aos presets do Sail |
+| **Comandos** | `docker compose exec app` | `./vendor/bin/sail` |
+| **Peso** | Apenas containers necessários | Inclui ferramentas extras |
+| **Aprendizado** | Ensina Docker real | Mais fácil para iniciantes |
+
+### Por que Docker Compose?
+
+✅ **Controle total** sobre configuração de containers  
+✅ **Leveza** - apenas PHP-FPM, Nginx e MySQL  
+✅ **Produção-ready** - mesma estrutura para deploy  
+✅ **Padrão da indústria** - conhecimento transferível  
+✅ **Sem dependências** do vendor do Laravel  
+
+---
+
+## 🧪 Testes
+
+Execute os testes da aplicação:
+```bash
+docker compose exec app php artisan test
+```
+
+---
+
+## 👥 Autor
+
+**Rafael Pires**  
+Desenvolvedor Front-end e entusiasta de arquitetura limpa.
